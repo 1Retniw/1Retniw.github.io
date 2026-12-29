@@ -1,197 +1,61 @@
 <!DOCTYPE html>
-<html lang="sv">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8">
-  <title>Retniw Consulting AB – WinePlaces & IPR</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Retniw Consulting AB – Intelligent Portfolio Review, WinePlaces and Château Chaos.">
+  <title>Retniw Consulting AB – IPR, WinePlaces & Château Chaos</title>
   <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      margin: 0;
-      padding: 0 20px;
-      color: #222;
-      line-height: 1.6;
-      max-width: 900px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 40px;
-      flex-wrap: wrap;
-    }
-
-    .logo { max-height: 140px; }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .topnav a {
-      color: #2266cc;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95em;
-      margin-right: 14px;
-    }
-
-    .topnav a:hover { text-decoration: underline; }
-
-    .lang-buttons {
-      display: flex;
-      gap: 8px;
-    }
-
-    .lang-buttons button {
-      padding: 5px 10px;
-      border: none;
-      border-radius: 6px;
-      background-color: #2266cc;
-      color: white;
-      cursor: pointer;
-      font-weight: bold;
-      font-size: 0.85em;
-    }
-
-    .lang-buttons button:hover { background-color: #004c99; }
-
-    .section { margin-top: 40px; }
-    .hidden { display: none; }
-
-    .app-block {
-      margin-top: 50px;
-      padding-top: 30px;
-      border-top: 1px solid #ddd;
-    }
-
-    .app-block:first-of-type {
-      border-top: none;
-      padding-top: 0;
-    }
-
-    .policy-button {
-      display: inline-block;
-      margin-top: 30px;
-      padding: 10px 18px;
-      background-color: #2266cc;
-      color: #fff;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .policy-button:hover { background-color: #004c99; }
-
-    .appstore-link {
-      display: inline-block;
-      margin-top: 10px;
-      font-weight: 600;
-    }
-
-    .coming-soon {
-      display: inline-block;
-      margin-top: 10px;
-      font-style: italic;
-      color: #555;
-    }
-
-    .screenshot-row {
-      display: flex;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin: 25px 0;
-    }
-
-    .screenshot-row img {
-      width: 100%;
-      max-width: 420px;
-      height: auto;
-      border-radius: 10px;
-    }
-
-    .wineplaces-screenshot-row img {
-      border: 1px solid #d8d8d8;
-      box-sizing: border-box;
-    }
-
-    footer {
-      margin-top: 60px;
-      font-size: 0.9em;
-      color: #555;
-    }
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#202a35;--muted:#586373;--blue:#2266cc;--line:#dce1e7;--surface:#f6f8fa}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;margin:0;color:var(--ink);background:#fff;line-height:1.65;font-size:16px}
+.wrap{max-width:970px;margin:auto;padding:0 28px}
+header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo{max-width:min(100%,290px);max-height:105px;object-fit:contain}
+.lang-buttons{display:flex;gap:6px;flex-shrink:0}
+.lang-buttons button{font:inherit;font-size:.88rem;font-weight:600;background:white;color:var(--blue);border:1px solid var(--line);border-radius:7px;padding:6px 12px;cursor:pointer}
+.lang-buttons button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
+a{color:var(--blue);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+h1,h2,h3{line-height:1.25;color:var(--ink);letter-spacing:-.02em}
+h1{font-size:clamp(1.7rem,4vw,2.25rem);margin:0 0 14px}
+h2{font-size:1.75rem;margin:0 0 14px}
+h3{font-size:1.15rem;margin:26px 0 10px}
+p{margin:12px 0}
+.intro{padding:36px 0 24px;max-width:780px}
+.topnav{display:flex;gap:12px 26px;flex-wrap:wrap;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:.95rem;font-weight:600}
+.topnav a{text-decoration:none}
+.topnav a:hover{text-decoration:underline}
+.app-block{padding:36px 0;border-bottom:1px solid var(--line);scroll-margin-top:16px}
+.app-block>p{max-width:800px}
+.screenshot-row{display:flex;align-items:flex-start;justify-content:flex-start;gap:18px;margin:26px 0}
+.screenshot-row img{display:block;width:calc((100% - 18px)/2);max-width:420px;height:auto;object-fit:contain;border-radius:12px}
+.wineplaces-screenshot-row img{border:1px solid var(--line)}
+.cc-screens img{max-width:280px;border:1px solid var(--line)}
+.policy-button{display:inline-block;margin:12px 0 0;padding:9px 16px;border:1px solid #c9d6e8;border-radius:8px;text-decoration:none;font-weight:600}
+.policy-button:hover{background:var(--surface)}
+.appstore-link{display:inline-block;margin-top:8px;font-weight:600}
+.coming-soon{font-style:italic;color:var(--muted)}
+.about{padding:24px 0}
+footer{padding:22px 0 36px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+[hidden]{display:none!important}
+.policy{max-width:790px;padding-top:32px;padding-bottom:24px}
+@media(max-width:600px){.wrap{padding:0 18px}header{gap:15px;padding:18px 0}.logo{max-width:190px;max-height:84px}.intro{padding-top:27px}.app-block{padding:28px 0}.screenshot-row{gap:10px}.screenshot-row img{width:calc((100% - 10px)/2);border-radius:8px}.lang-buttons button{padding:5px 8px}h2{font-size:1.45rem}}
   </style>
 </head>
-
 <body>
-
+<div class="wrap">
 <header>
-  <img src="Retniwtextlogo.png" alt="Retniw Consulting AB" class="logo">
-
-  <div class="header-right">
-
-    <nav class="topnav" id="nav-sv">
-      <a href="wineplaces-privacy.html">WinePlaces – Integritetspolicy</a>
-      <a href="ipr-privacy.html">IPR – Integritetspolicy</a>
-
-      <!--
-      MacroPanel är för närvarande inte tillgänglig.
-      <a href="macropanel-privacy.html">MacroPanel – Integritetspolicy</a>
-      -->
-    </nav>
-
-    <nav class="topnav hidden" id="nav-en">
-      <a href="wineplaces-privacy.html">WinePlaces – Privacy Policy</a>
-      <a href="ipr-privacy.html">IPR – Privacy Policy</a>
-
-      <!--
-      MacroPanel is currently unavailable.
-      <a href="macropanel-privacy.html">MacroPanel – Privacy Policy</a>
-      -->
-    </nav>
-
-    <div class="lang-buttons">
-      <button onclick="setLanguage('sv')">🇸🇪</button>
-      <button onclick="setLanguage('en')">🇬🇧</button>
-    </div>
-
+  <a href="index.html"><img src="Retniwtextlogo.png" alt="Retniw Consulting AB" class="logo"></a>
+  <div class="lang-buttons" aria-label="Language">
+    <button id="lang-sv" lang="sv" type="button" aria-pressed="false" onclick="setLanguage('sv')">Svenska</button>
+    <button id="lang-en" lang="en-GB" type="button" aria-pressed="true" onclick="setLanguage('en')">English</button>
   </div>
 </header>
-
-
-<div class="section" id="content-sv">
-
-  <div class="app-block">
-    <h2>Retniw Consulting AB</h2>
-    <p>Retniw Consulting AB bedriver konsultverksamhet inom ekonomi och finans samt investeringsverksamhet avseende värdepapper och därmed förenlig verksamhet. Bolaget utvecklar och publicerar även programvaruapplikationer.</p>
-
-    <div class="app-block">
-      <h2>WinePlaces</h2>
-
-      <p><strong>WinePlaces</strong> är en personlig vinapp med geografiskt fokus. Upptäck producenter och vinplatser, kom ihåg var du har varit, registrera provningar, spara platser du vill utforska och planera resor.</p>
-
-      <img src="WinePlaces_Icon.png"
-           alt="WinePlaces appikon"
-           style="max-width: 125px; display: block; margin: 20px 0 5px 0; border-radius: 22px;">
-
-      <p>WinePlaces använder Apple Maps för att hjälpa dig hitta och utforska vinproducenter och vinrelaterade platser. Din personliga information i WinePlaces, såsom besökta platser, önskelista, provningar och resor, lagras lokalt på din enhet.</p>
-
-      <div class="screenshot-row wineplaces-screenshot-row">
-        <img src="WinePlaces1.PNG" alt="WinePlaces översikt">
-        <img src="WinePlaces2.PNG" alt="WinePlaces kartvy">
-      </div>
-
-      <a class="policy-button" href="wineplaces-privacy.html">📄 WinePlaces – Integritetspolicy</a>
-
-      <p><span class="coming-soon">Kommer snart på App Store.</span></p>
-    </div>
-
-
-    <div class="app-block">
+<main id="content-sv" lang="sv" hidden>
+<div class="intro"><h1>Retniw Consulting AB</h1><p>Retniw Consulting AB bedriver konsultverksamhet inom ekonomi och finans samt investeringsverksamhet avseende värdepapper och därmed förenlig verksamhet. Bolaget utvecklar och publicerar även programvaruapplikationer.</p></div>
+<nav class="topnav" aria-label="Appar"><a href="#ipr-sv">IPR</a><a href="#wineplaces-sv">WinePlaces</a><a href="#chateauchaos-sv">Château Chaos</a></nav>
+    <section class="app-block" id="ipr-sv">
       <h2>IPR</h2>
 
       <p><strong>Intelligent Portfolio Review (IPR)</strong> är nu lanserad publikt på App Store som ett analysverktyg utformat för att stödja förståelse av portföljstruktur och historiskt beteende.</p>
@@ -218,53 +82,55 @@
       <p>
         <a class="appstore-link"
            href="https://apps.apple.com/app/id6754226063"
-           target="_blank">
+           target="_blank" rel="noopener noreferrer">
           Intelligent Portfolio Review (IPR) på App Store →
         </a>
       </p>
-    </div>
+    </section>
+    <section class="app-block" id="wineplaces-sv">
+      <h2>WinePlaces</h2>
 
+      <p><strong>WinePlaces</strong> är en personlig vinapp med geografiskt fokus. Upptäck producenter och vinplatser, kom ihåg var du har varit, registrera provningar, spara platser du vill utforska och planera resor.</p>
 
-    <!--
-    ============================================================
-    MacroPanel – tillfälligt bortkommenterad
-    ============================================================
+      <img src="WinePlaces_Icon.png"
+           alt="WinePlaces appikon"
+           style="max-width: 125px; display: block; margin: 20px 0 5px 0; border-radius: 22px;">
 
-    <div class="app-block">
-      <h2>MacroPanel</h2>
+      <p>WinePlaces använder Apple Maps för att hjälpa dig hitta och utforska vinproducenter och vinrelaterade platser. Din personliga information i WinePlaces, såsom besökta platser, önskelista, provningar och resor, lagras lokalt på din enhet.</p>
 
-      <p>Retniw Consulting AB utvecklar nu även en ny app, <strong>MacroPanel</strong>. Varje vecka publicerar dussintals ekonomer sin syn på ekonomin. MacroPanel låter dig se var publicerad forskning är överens, var den går isär, och vilket makroekonomiskt scenario dagens data mest liknar.</p>
+      <div class="screenshot-row wineplaces-screenshot-row">
+        <img src="WinePlaces1.PNG" alt="WinePlaces översikt">
+        <img src="WinePlaces2.PNG" alt="WinePlaces kartvy">
+      </div>
 
-      <p><strong>MacroPanel</strong> är ett utbildningsverktyg. Det ger inte investeringsråd eller rekommendationer.</p>
+      <a class="policy-button" href="wineplaces-privacy.html">📄 WinePlaces – Integritetspolicy</a>
 
-      <p><strong>Appen är avsedd för användning inom EU/EES. Användning eller distribution utanför EU/EES, inklusive i USA, är inte avsedd eller tillåten.</strong></p>
-
-      <p><em>Mer information kommer snart.</em></p>
-
-      <a class="policy-button" href="macropanel-privacy.html">📄 MacroPanel – Integritetspolicy</a>
-
-      <p><span class="coming-soon">Kommer snart på App Store.</span></p>
-    </div>
-
-    ============================================================
-    Slut MacroPanel
-    ============================================================
-    -->
-
-
-    <p style="margin-top: 40px;"><strong>Om utvecklaren</strong></p>
+      <p><a class="appstore-link" href="https://apps.apple.com/app/id6805017336" target="_blank" rel="noopener noreferrer">WinePlaces på App Store →</a></p>
+    </section>
+<section class="app-block" id="chateauchaos-sv">
+  <h2>Château Chaos</h2>
+  <p><strong>Château Chaos</strong> är ett 3D-spel för iPhone och iPad där du arbetar i ett hektiskt vinlager. Plocka beställda flaskor när vinet är lagom moget och leverera dem innan tiden tar slut.</p>
+  <img src="chateauchaos-icon.png" alt="Château Chaos appikon" width="125" height="125" style="display:block;margin:20px 0 5px;border-radius:22px;">
+  <p>Undvik truckar, pirror och flygande champagnekorkar, stäng öppna portar och håll vinkällaren sval. För varje pass ökar utmaningen.</p>
+  <p>Spelet spelas utan internetanslutning, på svenska eller engelska. Det planeras att lanseras gratis, utan reklam eller köp i appen.</p>
+  <div class="screenshot-row cc-screens">
+    <img src="chateauchaos-menu-sv.png" alt="Château Chaos meny på svenska" loading="lazy" width="942" height="2048">
+    <img src="chateauchaos-play-sv.png" alt="Château Chaos spelvy på svenska" loading="lazy" width="942" height="2048">
+  </div>
+  <a class="policy-button" href="chateauchaos-privacy.html?lang=sv">📄 Château Chaos – Integritetspolicy</a>
+  <p><span class="coming-soon">Kommer snart på App Store.</span></p>
+</section>
+<div class="about"><p style="margin-top: 40px;"><strong>Om utvecklaren</strong></p>
 
     <p>Retniws appar utvecklas av en oberoende styrelseledamot och senior rådgivare med mer än 30 års erfarenhet från den institutionella investeringssektorn.</p>
 
     <p>
-      <a href="https://www.linkedin.com/in/peterdhansson/" target="_blank">
+      <a href="https://www.linkedin.com/in/peterdhansson/" target="_blank" rel="noopener noreferrer">
         LinkedIn-profil
       </a>
     </p>
-
-  </div>
-
-  <footer>
+</div>
+<footer>
     <p>
       <strong>Organisationsnummer:</strong> 559238-7335<br>
       <strong>Registreringsland:</strong> Sverige<br>
@@ -272,41 +138,11 @@
       <a href="mailto:developer@retniw.se">developer@retniw.se</a>
     </p>
   </footer>
-
-</div>
-
-
-<div class="section hidden" id="content-en">
-
-  <div class="app-block">
-    <h2>Retniw Consulting AB</h2>
-
-    <p>Retniw Consulting AB provides consulting services in finance and economics and conducts investment activities related to securities and related operations. The company also develops and publishes software applications.</p>
-
-
-    <div class="app-block">
-      <h2>WinePlaces</h2>
-
-      <p><strong>WinePlaces</strong> is a personal wine app with a geographic focus. Discover producers and wine places, remember where you have been, record tastings, save places you want to explore, and plan trips.</p>
-
-      <img src="WinePlaces_Icon.png"
-           alt="WinePlaces app icon"
-           style="max-width: 125px; display: block; margin: 20px 0 5px 0; border-radius: 22px;">
-
-      <p>WinePlaces uses Apple Maps to help you find and explore wine producers and wine-related places. Your personal WinePlaces information, such as visited places, wishlist, tastings, and trips, is stored locally on your device.</p>
-
-      <div class="screenshot-row wineplaces-screenshot-row">
-        <img src="WinePlaces1.PNG" alt="WinePlaces overview">
-        <img src="WinePlaces2.PNG" alt="WinePlaces map view">
-      </div>
-
-      <a class="policy-button" href="wineplaces-privacy.html">📄 WinePlaces – Privacy Policy</a>
-
-      <p><span class="coming-soon">Coming soon on the App Store.</span></p>
-    </div>
-
-
-    <div class="app-block">
+</main>
+<main id="content-en" lang="en-GB">
+<div class="intro"><h1>Retniw Consulting AB</h1><p>Retniw Consulting AB provides consulting services in finance and economics and conducts investment activities related to securities and related operations. The company also develops and publishes software applications.</p></div>
+<nav class="topnav" aria-label="Apps"><a href="#ipr-en">IPR</a><a href="#wineplaces-en">WinePlaces</a><a href="#chateauchaos-en">Château Chaos</a></nav>
+    <section class="app-block" id="ipr-en">
       <h2>IPR</h2>
 
       <p><strong>Intelligent Portfolio Review (IPR)</strong> is now publicly available on the App Store as an analytical tool designed to support understanding of portfolio structure and historical behavior.</p>
@@ -333,53 +169,55 @@
       <p>
         <a class="appstore-link"
            href="https://apps.apple.com/app/id6754226063"
-           target="_blank">
+           target="_blank" rel="noopener noreferrer">
           Intelligent Portfolio Review (IPR) on the App Store →
         </a>
       </p>
-    </div>
+    </section>
+    <section class="app-block" id="wineplaces-en">
+      <h2>WinePlaces</h2>
 
+      <p><strong>WinePlaces</strong> is a personal wine app with a geographic focus. Discover producers and wine places, remember where you have been, record tastings, save places you want to explore, and plan trips.</p>
 
-    <!--
-    ============================================================
-    MacroPanel – temporarily commented out
-    ============================================================
+      <img src="WinePlaces_Icon.png"
+           alt="WinePlaces app icon"
+           style="max-width: 125px; display: block; margin: 20px 0 5px 0; border-radius: 22px;">
 
-    <div class="app-block">
-      <h2>MacroPanel</h2>
+      <p>WinePlaces uses Apple Maps to help you find and explore wine producers and wine-related places. Your personal WinePlaces information, such as visited places, wishlist, tastings, and trips, is stored locally on your device.</p>
 
-      <p>Retniw Consulting AB is now also developing a new app, <strong>MacroPanel</strong>. Every week dozens of economists publish views on the economy. MacroPanel lets you see where public research agrees, where it disagrees, and which macro environment today's data most closely resembles.</p>
+      <div class="screenshot-row wineplaces-screenshot-row">
+        <img src="WinePlaces1.PNG" alt="WinePlaces overview">
+        <img src="WinePlaces2.PNG" alt="WinePlaces map view">
+      </div>
 
-      <p><strong>MacroPanel</strong> is an educational tool. It does not provide investment advice or recommendations.</p>
+      <a class="policy-button" href="wineplaces-privacy.html">📄 WinePlaces – Privacy Policy</a>
 
-      <p><strong>This app is intended for use within the EU/EEA. Use or distribution outside the EU/EEA, including the United States, is not intended or permitted.</strong></p>
-
-      <p><em>More information coming soon.</em></p>
-
-      <a class="policy-button" href="macropanel-privacy.html">📄 MacroPanel – Privacy Policy</a>
-
-      <p><span class="coming-soon">Coming soon on the App Store.</span></p>
-    </div>
-
-    ============================================================
-    End MacroPanel
-    ============================================================
-    -->
-
-
-    <p style="margin-top: 40px;"><strong>About the developer</strong></p>
+      <p><a class="appstore-link" href="https://apps.apple.com/app/id6805017336" target="_blank" rel="noopener noreferrer">WinePlaces on the App Store →</a></p>
+    </section>
+<section class="app-block" id="chateauchaos-en">
+  <h2>Château Chaos</h2>
+  <p><strong>Château Chaos</strong> is a 3D game for iPhone and iPad set in a busy wine warehouse. Pick ordered bottles when the wine is ready and deliver them before time runs out.</p>
+  <img src="chateauchaos-icon.png" alt="Château Chaos app icon" width="125" height="125" style="display:block;margin:20px 0 5px;border-radius:22px;">
+  <p>Avoid forklifts, hand trucks and flying champagne corks, close open gates and keep the cellar cool. Each shift brings a greater challenge.</p>
+  <p>Play offline in Swedish or English. The game is planned to launch free of charge, without advertising or in-app purchases.</p>
+  <div class="screenshot-row cc-screens">
+    <img src="chateauchaos-menu-en.png" alt="Château Chaos menu in English" loading="lazy" width="942" height="2048">
+    <img src="chateauchaos-play-en.png" alt="Château Chaos gameplay in English" loading="lazy" width="942" height="2048">
+  </div>
+  <a class="policy-button" href="chateauchaos-privacy.html">📄 Château Chaos – Privacy Policy</a>
+  <p><span class="coming-soon">Coming soon on the App Store.</span></p>
+</section>
+<div class="about"><p style="margin-top: 40px;"><strong>About the developer</strong></p>
 
     <p>Retniw's apps are developed by an independent board professional and senior advisor with more than 30 years of experience in institutional investment management, asset allocation, and portfolio governance.</p>
 
     <p>
-      <a href="https://www.linkedin.com/in/peterdhansson/" target="_blank">
+      <a href="https://www.linkedin.com/in/peterdhansson/" target="_blank" rel="noopener noreferrer">
         LinkedIn profile
       </a>
     </p>
-
-  </div>
-
-  <footer>
+</div>
+<footer>
     <p>
       <strong>Organization number:</strong> 559238-7335<br>
       <strong>Registered in:</strong> Sweden<br>
@@ -387,20 +225,18 @@
       <a href="mailto:developer@retniw.se">developer@retniw.se</a>
     </p>
   </footer>
-
+</main>
 </div>
-
-
 <script>
 function setLanguage(lang) {
-  document.getElementById('content-sv').classList.toggle('hidden', lang !== 'sv');
-  document.getElementById('content-en').classList.toggle('hidden', lang !== 'en');
-  document.getElementById('nav-sv').classList.toggle('hidden', lang !== 'sv');
-  document.getElementById('nav-en').classList.toggle('hidden', lang !== 'en');
+  const sv = lang === 'sv';
+  document.documentElement.lang = sv ? 'sv' : 'en-GB';
+  document.getElementById('content-sv').hidden = !sv;
+  document.getElementById('content-en').hidden = sv;
+  document.getElementById('lang-sv').setAttribute('aria-pressed', String(sv));
+  document.getElementById('lang-en').setAttribute('aria-pressed', String(!sv));
 }
-
-setLanguage('en');
+setLanguage(new URLSearchParams(location.search).get('lang') === 'sv' ? 'sv' : 'en');
 </script>
-
 </body>
 </html>
